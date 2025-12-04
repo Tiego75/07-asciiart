@@ -1,3 +1,4 @@
+""" Exo Artcode """
 #### Imports et définition des variables globales
 
 # Mandatory for the recursive solution to work on large inputs
@@ -9,7 +10,8 @@ sys.setrecursionlimit(2000)
 
 
 def artcode_i(s):
-    """retourne la liste de tuples encodant une chaîne de caractères passée en argument selon un algorithme itératif
+    """retourne la liste de tuples encodant une chaîne
+      de caractères passée en argument selon un algorithme itératif
 
     Args:
         s (str): la chaîne de caractères à encoder
@@ -17,14 +19,23 @@ def artcode_i(s):
     Returns:
         list: la liste des tuples (caractère, nombre d'occurences)
     """
-    
     # votre code ici
-
-    return [ ]
-
+    c=[]
+    o=[]
+    for i in s:
+        if len(c) == 0:
+            c=[i]
+            o=[1]
+        elif i ==c[-1]:
+            o[-1]+=1
+        else:
+            c+=i
+            o+=[1]
+    return list(zip(c,o))
 
 def artcode_r(s):
-    """retourne la liste de tuples encodant une chaîne de caractères passée en argument selon un algorithme récursif
+    """retourne la liste de tuples encodant
+      une chaîne de caractères passée en argument selon un algorithme récursif
 
     Args:
         s (str): la chaîne de caractères à encoder
@@ -32,20 +43,19 @@ def artcode_r(s):
     Returns:
         list: la liste des tuples (caractère, nombre d'occurences)
     """
-    
-    # votre code ici
-
-    # cas de base
+    if s == "":
+        return []
     # recherche nombre de caractères identiques au premier
-    # appel récursif
-
-    return []
-    
+    for i in range(1, len(s)+1):
+        if i == len(s) or s[i] != s[0]:
+            return [(s[0], i)] + artcode_r(s[i:])
+    return[]
 
 #### Fonction principale
 
 
 def main():
+    """Fonction principale qui teste les deux implémentations d'artcode."""
     print(artcode_i('MMMMaaacXolloMM'))
     print(artcode_r('MMMMaaacXolloMM'))
 
